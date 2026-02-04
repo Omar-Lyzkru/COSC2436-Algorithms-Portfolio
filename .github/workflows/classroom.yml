@@ -1,0 +1,130 @@
+name: Autograding Tests
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  actions: read
+
+jobs:
+  test:
+    name: Autograding
+    runs-on: [self-hosted, linux, x64]
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Python
+      run: |
+        echo "Python version:"
+        python3 --version
+        echo "Installing pytest..."
+        python3 -m pip install --user pytest
+        echo "PATH update:"
+        export PATH="$HOME/.local/bin:$PATH"
+    
+    - name: Find Autograding Config
+      id: config
+      run: |
+        if [ -f ".github/classroom/autograding.json" ]; then
+          CONFIG_FILE=".github/classroom/autograding.json"
+        else
+          CONFIG_FILE=$(find .github/classroom -name "*autograding.json" | head -1)
+        fi
+        
+        if [ -z "$CONFIG_FILE" ] || [ ! -f "$CONFIG_FILE" ]; then
+          echo "❌ No autograding config found"
+          exit 1
+        fi
+        echo "config_file=$CONFIG_FILE" >> $GITHUB_OUTPUT
+        echo "Found config: $CONFIG_FILE"
+    
+    - name: Run Tests
+      id: tests
+      run: |
+        export PATH="$HOME/.local/bin:$PATH"
+        CONFIG_FILE="${{ steps.config.outputs.config_file }}"
+        
+        echo "=========================================="
+        echo "Running autograding tests"
+        echo "=========================================="
+        
+        PASSED=0
+        FAILED=0
+        TOTAL=$(jq '.tests | length' "$CONFIG_FILE")
+        TOTAL_POINTS=0
+        EARNED_POINTS=0
+        
+        for i in $(seq 0 $((TOTAL - 1))); do
+          NAME=$(jq -r ".tests[$i].name" "$CONFIG_FILE")
+          SETUP_CMD=$(jq -r ".tests[$i].setup // empty" "$CONFIG_FILE")
+          RUN_CMD=$(jq -r ".tests[$i].run" "$CONFIG_FILE")
+          POINTS=$(jq -r ".tests[$i].points // .tests[$i][\"max-score\"] // 0" "$CONFIG_FILE")
+          TIMEOUT=$(jq -r ".tests[$i].timeout // 60" "$CONFIG_FILE")
+          
+          TOTAL_POINTS=$((TOTAL_POINTS + POINTS))
+          
+          echo ""
+          echo "----------------------------------------"
+          echo "Test: $NAME ($POINTS points)"
+          
+          # Run setup if provided
+          if [ -n "$SETUP_CMD" ] && [ "$SETUP_CMD" != "null" ]; then
+            echo "Setup: $SETUP_CMD"
+            eval "$SETUP_CMD" 2>&1 || true
+          fi
+          
+          echo "Command: $RUN_CMD"
+          
+          # Replace python with python3 in command
+          RUN_CMD=$(echo "$RUN_CMD" | sed 's/^python /python3 /g' | sed 's/ python / python3 /g')
+          RUN_CMD=$(echo "$RUN_CMD" | sed 's/^pytest /python3 -m pytest /g')
+          
+          # Run the test with timeout
+          set +e
+          OUTPUT=$(timeout ${TIMEOUT}s bash -c "$RUN_CMD" 2>&1)
+          EXIT_CODE=$?
+          set -e
+          
+          if [ $EXIT_CODE -eq 0 ]; then
+            echo "✅ PASSED"
+            PASSED=$((PASSED + 1))
+            EARNED_POINTS=$((EARNED_POINTS + POINTS))
+          elif [ $EXIT_CODE -eq 124 ]; then
+            echo "❌ FAILED - Timeout after ${TIMEOUT}s"
+            FAILED=$((FAILED + 1))
+          else
+            echo "❌ FAILED - Exit code: $EXIT_CODE"
+            echo "Output: $OUTPUT"
+            FAILED=$((FAILED + 1))
+          fi
+        done
+        
+        echo ""
+        echo "=========================================="
+        echo "Results: $PASSED/$TOTAL tests passed"
+        echo "Points: $EARNED_POINTS/$TOTAL_POINTS"
+        echo "=========================================="
+        
+        echo "passed=$PASSED" >> $GITHUB_OUTPUT
+        echo "total=$TOTAL" >> $GITHUB_OUTPUT
+        echo "points=$EARNED_POINTS" >> $GITHUB_OUTPUT
+        echo "max_points=$TOTAL_POINTS" >> $GITHUB_OUTPUT
+        
+        if [ $FAILED -gt 0 ]; then
+          exit 1
+        fi
+    
+    - name: Report Results
+      if: always()
+      run: |
+        echo ""
+        echo "=========================================="
+        echo "📊 AUTOGRADING COMPLETE"
+        echo "=========================================="
+        echo "Tests Passed: ${{ steps.tests.outputs.passed }}/${{ steps.tests.outputs.total }}"
+        echo "Points Earned: ${{ steps.tests.outputs.points }}/${{ steps.tests.outputs.max_points }}"
+        echo "=========================================="

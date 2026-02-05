@@ -9,8 +9,10 @@ class Node:
     """A node in the linked list."""
     
     def __init__(self, data: Any):
-        self.data = data
-        self.next: Optional['Node'] = None
+        # TODO: Initialize data and next attributes
+        # self.data = data
+        # self.next = None
+        pass
     
     def __repr__(self):
         return f"Node({self.data})"
@@ -27,63 +29,57 @@ class LinkedList:
     """
     
     def __init__(self):
-        self.head: Optional[Node] = None
-        self.size = 0
+        # TODO: Initialize head and size
+        # self.head = None
+        # self.size = 0
+        pass
     
     def insert_at_head(self, data: Any) -> None:
         """Insert at beginning - O(1)"""
-        new_node = Node(data)
-        new_node.next = self.head
-        self.head = new_node
-        self.size += 1
+        # TODO: Implement insert_at_head
+        # 1. Create new_node = Node(data)
+        # 2. Set new_node.next = self.head
+        # 3. Set self.head = new_node
+        # 4. Increment self.size
+        pass
     
     def insert_at_tail(self, data: Any) -> None:
         """Insert at end - O(n)"""
-        new_node = Node(data)
-        
-        if self.head is None:
-            self.head = new_node
-        else:
-            current = self.head
-            while current.next:
-                current = current.next
-            current.next = new_node
-        
-        self.size += 1
+        # TODO: Implement insert_at_tail
+        # 1. Create new_node = Node(data)
+        # 2. If self.head is None, set self.head = new_node
+        # 3. Else traverse to end and set current.next = new_node
+        # 4. Increment self.size
+        pass
     
     def delete_at_head(self) -> Optional[Any]:
         """Delete from beginning - O(1)"""
-        if self.head is None:
-            return None
-        
-        data = self.head.data
-        self.head = self.head.next
-        self.size -= 1
-        return data
+        # TODO: Implement delete_at_head
+        # 1. If self.head is None, return None
+        # 2. Save data = self.head.data
+        # 3. Set self.head = self.head.next
+        # 4. Decrement self.size
+        # 5. Return data
+        pass
     
     def search(self, target: Any, key=lambda x: x) -> Optional[Node]:
         """Search for element - O(n)"""
-        current = self.head
-        comparisons = 0
-        
-        while current:
-            comparisons += 1
-            if key(current.data) == target:
-                print(f"LinkedList Search: Found in {comparisons} comparisons")
-                return current
-            current = current.next
-        
-        print(f"LinkedList Search: Not found after {comparisons} comparisons")
-        return None
+        # TODO: Implement search
+        # 1. Set current = self.head, comparisons = 0
+        # 2. While current is not None:
+        #    a. Increment comparisons
+        #    b. If key(current.data) == target, print and return current
+        #    c. Set current = current.next
+        # 3. Print not found message and return None
+        pass
     
     def to_list(self) -> list:
         """Convert to Python list for display."""
-        result = []
-        current = self.head
-        while current:
-            result.append(current.data)
-            current = current.next
-        return result
+        # TODO: Implement to_list
+        # 1. Create empty result list
+        # 2. Traverse linked list, appending each data to result
+        # 3. Return result
+        pass
     
     def __len__(self):
         return self.size

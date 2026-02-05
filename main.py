@@ -16,7 +16,7 @@ def load_cities(filename: str) -> list:
 
 def main():
     # Load city data
-    cities = load_cities('../data/cities.json')
+    cities = load_cities('data/cities.json')
     print(f"Loaded {len(cities)} cities\n")
     
     # =========================================

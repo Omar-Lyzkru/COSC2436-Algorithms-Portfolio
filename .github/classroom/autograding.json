@@ -1,34 +1,39 @@
 {
   "tests": [
     {
-      "name": "Pytest Tests Pass",
+      "name": "Sort Tests Pass",
       "setup": "pip install pytest",
-      "run": "pytest tests/ -v",
-      "input": "",
-      "output": "",
-      "comparison": "included",
-      "timeout": 60,
-      "points": 70
+      "run": "pytest tests/test_sort.py -v",
+      "points": 40,
+      "timeout": 60
+    },
+    {
+      "name": "LinkedList Tests Pass",
+      "setup": "pip install pytest",
+      "run": "pytest tests/test_linked_list.py -v",
+      "points": 30,
+      "timeout": 60
     },
     {
       "name": "Selection Sort Function Exists",
       "setup": "",
-      "run": "python -c \"from sort import selection_sort; print('Function exists')\"",
-      "input": "",
-      "output": "Function exists",
-      "comparison": "included",
-      "timeout": 10,
-      "points": 15
+      "run": "python -c \"from sort import selection_sort, find_smallest_index, python_builtin_sort; print('All functions exist')\"",
+      "points": 10,
+      "timeout": 10
+    },
+    {
+      "name": "LinkedList Class Exists",
+      "setup": "",
+      "run": "python -c \"from linked_list import Node, LinkedList; print('Classes exist')\"",
+      "points": 10,
+      "timeout": 10
     },
     {
       "name": "Selection Sort Works",
       "setup": "",
-      "run": "python -c \"from sort import selection_sort; assert selection_sort([3,1,2]) == [1,2,3]; print('Test passed')\"",
-      "input": "",
-      "output": "Test passed",
-      "comparison": "included",
-      "timeout": 10,
-      "points": 15
+      "run": "python -c \"from sort import selection_sort; result = selection_sort([3,1,2]); assert result == [1,2,3], f'Expected [1,2,3] got {result}'; print('Test passed')\"",
+      "points": 10,
+      "timeout": 10
     }
   ]
 }

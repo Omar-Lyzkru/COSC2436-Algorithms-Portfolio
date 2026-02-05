@@ -15,14 +15,14 @@
       "timeout": 60
     },
     {
-      "name": "Selection Sort Function Exists",
+      "name": "Selection Sort Functions Exist",
       "setup": "",
       "run": "python -c \"from sort import selection_sort, find_smallest_index, python_builtin_sort; print('All functions exist')\"",
       "points": 10,
       "timeout": 10
     },
     {
-      "name": "LinkedList Class Exists",
+      "name": "LinkedList Classes Exist",
       "setup": "",
       "run": "python -c \"from linked_list import Node, LinkedList; print('Classes exist')\"",
       "points": 10,
@@ -31,7 +31,7 @@
     {
       "name": "Selection Sort Works",
       "setup": "",
-      "run": "python -c \"from sort import selection_sort; result = selection_sort([3,1,2]); assert result == [1,2,3], f'Expected [1,2,3] got {result}'; print('Test passed')\"",
+      "run": "python -c \"from sort import selection_sort; result = selection_sort([3,1,2], key=lambda x: x); assert result == [1,2,3], f'Expected [1,2,3] got {result}'; print('Test passed')\"",
       "points": 10,
       "timeout": 10
     }

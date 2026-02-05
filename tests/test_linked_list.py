@@ -1,4 +1,4 @@
-"""Lab 02: Test Cases for Linked List"""
+"""Lab 02: Test Cases for Linked List - Aligned with Instructions"""
 import pytest
 import sys
 import os

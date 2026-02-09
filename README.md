@@ -1,54 +1,31 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=22581043&assignment_repo_type=AssignmentRepo)
-# Lab 02: Selection Sort
+# Lab 2: Selection Sort
 
-## Overview
-Implement selection sort and understand arrays vs linked lists.
+## Student Information
+- **Name:** [Omar Aguilar]
+- **Date:** [2/8/2026]
 
-## Learning Objectives
-- Implement selection sort O(n²)
-- Understand array vs linked list tradeoffs
-- Analyze algorithm complexity
+## Algorithm Summary
 
-## Files to Complete
-- `sort.py` - Implement `find_smallest()` and `selection_sort()` functions
+### Selection Sort
+- **Time Complexity:** O(n²)
+- **Space Complexity:** O(1)
+- **How it works:** [Selection sort divides the list into a sorted and an unsorted portion. For each position in the list, the algorithm searches the remaining unsorted elements to find the smallest value and swaps it into the correct position. This process repeats until all elements are sorted.]
 
-## Instructions
-
-### Part 1: Implement find_smallest
-Find the index of the smallest element in a list starting from a given position.
-
-### Part 2: Implement selection_sort
-Use find_smallest to implement selection sort from Chapter 2.
-
-### Part 3: Run Tests
-```bash
-python -m pytest tests/ -v
-```
-
----
-
-## Lab Report
-
-### Student Information
-- **Name:** [Your Name]
-- **Date:** [Date]
-
-### Algorithm Analysis
-
-#### Selection Sort
-- **Time Complexity:** O(?)
-- **How it works:** [Your explanation]
-
-#### Arrays vs Linked Lists
+## Array vs Linked List Analysis
 
 | Operation | Array | Linked List | Why? |
 |-----------|-------|-------------|------|
-| Read      |       |             |      |
-| Insert    |       |             |      |
-| Delete    |       |             |      |
+| Read      | O(1)  | O(n)        |    Arrays support random access using indices, while linked lists require sequential traversal.  |
+| Insert    | O(n)  | O(1)        |   Arrays may require shifting elements, while linked lists only need pointer updates.   |
+| Delete    | O(n)  | O(1)        |    Arrays may require shifting elements, while linked lists adjust pointers instead.  |
 
-### Reflection Questions
+## Test Results
+[Document your sorting results]
+
+## Reflection Questions
 
 1. Why is selection sort O(n²)?
 
 2. When would you choose a linked list over an array?
+
+3. Why does Python use arrays (lists) as the default sequence type?
